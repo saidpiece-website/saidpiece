@@ -1,4 +1,3 @@
-
 import { useState, useMemo, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
@@ -8,6 +7,7 @@ import rightArrow from '../../assets/icons/rightArrow.svg';
 import Footer from '../../components/layout/Footer';
 // import { blogItems } from '../../data/blogItems';
 import { supabase } from '../../services/supabaseClient';
+import SEO from '../../components/common/SEO';
 
 
 const Blog = () => {
@@ -52,13 +52,20 @@ const Blog = () => {
         return posts.filter(item => item.domain === selectedFilter);
     }, [selectedFilter, posts]);
 
-    return (
+    
+return (
         <div>
+            <SEO
+                title="Insights"
+                description="Explore architectural insights, research, publications, design articles, news and cultural perspectives from Saidpiece Architects in Bhutan."
+                canonical="/blog"
+            />
             <div className="min-h-screen relative flex items-start justify-center bg-white px-3 sm:px-5 lg:px-10 py-6 sm:py-10 selection:bg-zinc-900 selection:text-white">
                 <NavLink to="/" className="absolute top-6 sm:top-10 left-3 sm:left-5 lg:left-10 flex items-center gap-2 text-xs sm:text-sm font-medium hover:underline z-20">
                     <img src={rightArrow} alt="back" className="w-4 h-4 rotate-180" />
                     <span>Back to home</span>
                 </NavLink>
+
 
                 <div className="w-full py-12 sm:py-20">
                     {/* Header section */}
