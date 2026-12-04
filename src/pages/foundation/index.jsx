@@ -6,7 +6,7 @@ import { NavLink } from 'react-router-dom';
 import rightArrow from '../../assets/icons/rightArrow.svg';
 import H5 from '../home/H5';
 import Footer from '../../components/layout/Footer';
-
+import SEO from '../../components/common/SEO';
 gsap.registerPlugin(ScrollTrigger);
 
 import aboutDzong from '../../assets/aboutusphoto/aboutdzong.webp';
@@ -112,9 +112,18 @@ function Foundation() {
         return () => context.revert();
     }, []);
 
-    return (
-        <main ref={mainRef} className="relative w-full flex flex-col bg-white antialiased text-zinc-900" style={{ fontFamily: "century-gothic" }}>
-            {/* Back Link */}
+    
+return (
+    <main ref={mainRef} className="relative w-full flex flex-col bg-white antialiased text-zinc-900" style={{ fontFamily: "century-gothic" }}>
+
+        <SEO
+            title="Foundation"
+            description="Discover how Saidpiece Foundation supports health and community initiatives in Bhutan through employee-driven contributions and support for the Bhutan Kidney Foundation."
+            canonical="/foundation"
+        />
+
+        {/* Back Link */}
+
             <div className="absolute top-6 sm:top-10 left-3 sm:left-5 lg:left-10 z-20">
                 <NavLink to="/" className="flex items-center gap-2 text-xs sm:text-sm font-medium hover:underline text-white">
                     <img src={rightArrow} alt="back" className="w-4 h-4 rotate-180 invert" />
