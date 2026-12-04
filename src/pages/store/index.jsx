@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useSiteContent } from '../../context/SiteContentContext';
 import rightArrow from '../../assets/icons/rightArrow.svg';
-
+import SEO from '../../components/common/SEO';
 import img1 from '../../assets/store/storeiteams/Wardrobe_accessories_b2.0_series_atmosphere_2_header-1920x901.webp';
 import img2 from '../../assets/store/storeiteams/chair.webp';
 import img3 from '../../assets/store/storeiteams/interiordesing.webp';
@@ -103,7 +103,13 @@ const Store = () => {
 
     return (
         <div>
+            <SEO
+                title="Store"
+                description="Explore furniture, interior finishes, lighting, electrical products, architectural hardware, accessories, decor and art at the Saidpiece Store in Bhutan."
+                canonical="/store"
+            />
             <div className="min-h-screen relative bg-white py-6 sm:py-10">
+
                 {/* Back Link */}
                 <div className="absolute top-6 sm:top-10 left-3 sm:left-5 lg:left-10 z-20">
                     <NavLink to="/" className="flex items-center gap-2 text-xs sm:text-sm font-medium hover:underline text-black">
