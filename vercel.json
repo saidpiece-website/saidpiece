@@ -1,8 +1,14 @@
+
 {
     "redirects": [
         {
             "source": "/security.txt",
             "destination": "/.well-known/security.txt",
+            "permanent": true
+        },
+        {
+            "source": "/contact-7",
+            "destination": "/contact",
             "permanent": true
         }
     ],
