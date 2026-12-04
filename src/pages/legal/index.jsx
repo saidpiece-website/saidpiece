@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import rightArrow from "../../assets/icons/rightArrow.svg";
-
+import SEO from "../../components/common/SEO";
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,10 +135,18 @@ const Legal = () => {
     )
   };
 
-  return (
+  
+return (
     <div ref={mainRef} className="min-h-screen w-full bg-white px-3 sm:px-5 lg:px-10 py-10 relative">
 
+      <SEO
+        title="Legal & Policies"
+        description="Read Saidpiece Architects' Privacy Notice, Terms of Use and Terms of Sale governing our website, architectural services and products."
+        canonical="/legal"
+      />
+
       {/* Back Button */}
+
       <NavLink
         to="/"
         data-animate="fade-in"
