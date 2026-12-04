@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 import rightArrow from '../../assets/icons/rightArrow.svg';
 import { staticTeamMembers } from '../../data/staticTeam';
 import { motion } from 'framer-motion';
+import SEO from '../../components/common/SEO';
 
 // --- Local Components ---
 
@@ -269,8 +270,16 @@ const Team = () => {
     }
   };
 
-  return (
+  
+return (
     <div className="bg-white selection:bg-black selection:text-white relative min-h-dvh w-screen overflow-x-hidden">
+
+      <SEO
+        title="Our Team"
+        description="Meet the architects, engineers, designers and professionals behind Saidpiece Architects, a multidisciplinary architecture and engineering practice in Bhutan."
+        canonical="/team"
+      />
+
 
       <NavLink to="/" className="absolute top-6 sm:top-10 left-3 sm:left-5 lg:left-10 flex items-center gap-2 text-xs sm:text-sm font-medium hover:underline z-20">
         <img src={rightArrow} alt="back" className="w-4 h-4 rotate-180" />

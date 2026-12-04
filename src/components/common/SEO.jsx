@@ -1,41 +1,75 @@
+
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 
-const SEO = ({ 
-  title, 
-  description, 
-  canonical, 
-  ogImage, 
+const SEO = ({
+  title,
+  description,
+  canonical,
+  ogImage,
   ogType = 'website',
-  noindex = false 
+  noindex = false
 }) => {
+  const location = useLocation();
+
   const siteTitle = 'Saidpiece Architects';
-  const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
-  const defaultDescription = 'Saidpiece Architects is a registered Bhutanese firm specializing in architectural and engineering solutions, merging tradition with modern innovation.';
   const siteUrl = 'https://www.saidpiece.com';
-  const fullUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
+
+  const defaultDescription =
+    'Saidpiece Architects is a registered Bhutanese firm specializing in architectural and engineering solutions, merging tradition with modern innovation.';
+
+  const fullTitle = title
+    ? `${title} | ${siteTitle}`
+    : siteTitle;
+
+  const metaDescription = description || defaultDescription;
+
+  const currentPath =
+    location.pathname.replace(/\/+$/, '') || '/';
+
+  const fullUrl = new URL(
+    canonical || currentPath,
+    siteUrl
+  ).href;
+
+  const imageUrl = new URL(
+    ogImage || '/logo.png',
+    siteUrl
+  ).href;
 
   return (
     <Helmet>
-      {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
-      <meta name="description" content={description || defaultDescription} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
-      <link rel="canonical" href={fullUrl} />
 
-      {/* Open Graph / Facebook */}
+      <meta
+        name="description"
+        content={metaDescription}
+      />
+
+      <meta
+        name="robots"
+        content={noindex ? 'noindex, nofollow' : 'index, follow'}
+      />
+
+      {!noindex && (
+        <link rel="canonical" href={fullUrl} />
+      )}
+
+      {/* Open Graph */}
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={fullUrl} />
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description || defaultDescription} />
-      {ogImage && <meta property="og:image" content={`${siteUrl}${ogImage}`} />}
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:site_name" content={siteTitle} />
 
       {/* Twitter */}
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={fullUrl} />
-      <meta property="twitter:title" content={fullTitle} />
-      <meta property="twitter:description" content={description || defaultDescription} />
-      {ogImage && <meta property="twitter:image" content={`${siteUrl}${ogImage}`} />}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={fullUrl} />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={metaDescription} />
+      <meta name="twitter:image" content={imageUrl} />
     </Helmet>
   );
 };
