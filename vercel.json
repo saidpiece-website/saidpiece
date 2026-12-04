@@ -44,7 +44,7 @@
                 },
                 {
                     "key": "Content-Security-Policy",
-                    "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.emailjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://*.supabase.co https://api.emailjs.com https://www.google-analytics.com https://www.merchant-center-analytics.goog; upgrade-insecure-requests;"
+                    "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.emailjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://www.googletagmanager.com https://www.google-analytics.com;  connect-src 'self' https://*.supabase.co https://api.emailjs.com https://www.google-analytics.com https://www.merchant-center-analytics.goog https://analytics.google.com https://www.google.com; upgrade-insecure-requests;"
                 },
                 {
                     "key": "Referrer-Policy",
