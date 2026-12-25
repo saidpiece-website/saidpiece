@@ -12,7 +12,7 @@ const portfolioData = {
   name: [
     "BHUTAN NATIONAL BANK",
     "CLOCK TOWER REDEVELOPMENT",
-    "ELECTRICITY REGOLATORY",
+    "ELECTRICITY REGULATORY AUTHORITY",
     "YANGKHIL CAFE"
   ],
   image: [img3, img1, img2, img4],
