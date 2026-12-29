@@ -9,6 +9,7 @@ import HeroNavbar from "./components/popupNavbar/HeroNavbar";
 import ToggleNavbarBtn from "./components/popupNavbar/ToggleNavbarBtn";
 import BackToTop from "./components/common/BackToTop";
 import MagneticCursor from "./components/common/MagneticCursor";
+import { Analytics } from '@vercel/analytics/react';
 
 import AuthModal from "./components/features/auth/AuthModal";
 import CartDrawer from "./pages/store/components/CartDrawer";
@@ -49,6 +50,7 @@ function App() {
         </div>
         {!['/', '/about', '/team', '/portfolio', '/blog', '/foundation'].includes(location.pathname) && !/^\/blog\/[^/]+$/.test(location.pathname) && <Footer></Footer>}
       </div>
+      <Analytics />
     </div>
   );
 }
