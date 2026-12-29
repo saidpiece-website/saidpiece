@@ -9,6 +9,7 @@ import { SiteContentProvider } from './context/SiteContentContext.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import { Toaster } from 'react-hot-toast';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 // Core Pages
 import Home from './pages/home/Home.jsx';
@@ -124,6 +125,7 @@ createRoot(document.getElementById('root')).render(
           <CartProvider>
             <Toaster position="top-right" />
             <RouterProvider router={router} />
+            <SpeedInsights />
           </CartProvider>
         </SiteContentProvider>
       </AuthProvider>
